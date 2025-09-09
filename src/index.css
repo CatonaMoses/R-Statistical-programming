@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Ensulo School Admin Portal Design System - All colors MUST be HSL */
+
+@layer base {
+  :root {
+    /* Base Layout */
+    --background: 0 0% 98%;
+    --foreground: 222 84% 4%;
+    
+    /* Cards & Surfaces */
+    --card: 0 0% 100%;
+    --card-foreground: 222 84% 4%;
+    
+    /* Ensulo Brand Colors */
+    --primary: 222 75% 25%;        /* Deep Blue #1E3A8A */
+    --primary-foreground: 0 0% 98%;
+    --primary-hover: 222 75% 20%;
+    
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 222 75% 25%;
+    
+    --accent: 45 93% 47%;          /* Gold #F5B700 */
+    --accent-foreground: 222 75% 25%;
+    --accent-hover: 45 93% 42%;
+    
+    /* Status Colors */
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 98%;
+    
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 98%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    
+    /* UI Elements */
+    --muted: 220 14% 96%;
+    --muted-foreground: 215 16% 47%;
+    
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 222 75% 25%;
+    
+    /* Popover */
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 84% 4%;
+    
+    /* Radius */
+    --radius: 0.75rem;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(222 75% 25%), hsl(222 75% 35%));
+    --gradient-accent: linear-gradient(135deg, hsl(45 93% 47%), hsl(45 93% 55%));
+    --gradient-subtle: linear-gradient(180deg, hsl(0 0% 100%), hsl(220 14% 98%));
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(220 43% 11% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(220 43% 11% / 0.1), 0 2px 4px -2px hsl(220 43% 11% / 0.1);
+    --shadow-lg: 0 10px 15px -3px hsl(220 43% 11% / 0.1), 0 4px 6px -4px hsl(220 43% 11% / 0.1);
+    --shadow-glow: 0 0 20px hsl(222 75% 25% / 0.15);
+    
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-fast: all 0.15s ease-out;
+
+    /* Sidebar */
+    --sidebar-background: hsl(var(--card));
+    --sidebar-foreground: hsl(var(--foreground));
+    --sidebar-primary: hsl(var(--primary));
+    --sidebar-primary-foreground: hsl(var(--primary-foreground));
+    --sidebar-accent: hsl(var(--secondary));
+    --sidebar-accent-foreground: hsl(var(--secondary-foreground));
+    --sidebar-border: hsl(var(--border));
+    --sidebar-ring: hsl(var(--ring));
+  }
+
+  .dark {
+    --background: 222 84% 5%;
+    --foreground: 210 40% 98%;
+    
+    --card: 222 84% 7%;
+    --card-foreground: 210 40% 98%;
+    
+    --primary: 210 40% 98%;
+    --primary-foreground: 222 75% 25%;
+    --primary-hover: 210 40% 90%;
+    
+    --secondary: 217 32% 18%;
+    --secondary-foreground: 210 40% 98%;
+    
+    --accent: 45 93% 55%;
+    --accent-foreground: 222 84% 5%;
+    --accent-hover: 45 93% 60%;
+    
+    --success: 142 71% 55%;
+    --warning: 38 92% 60%;
+    --destructive: 0 63% 31%;
+    
+    --muted: 217 32% 18%;
+    --muted-foreground: 215 20% 65%;
+    
+    --border: 217 32% 18%;
+    --input: 217 32% 18%;
+    --ring: 210 40% 98%;
+    
+    --popover: 222 84% 7%;
+    --popover-foreground: 210 40% 98%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  /* Scrollbar Styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 3px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.5);
+  }
+}
+
+@layer components {
+  /* Admin Portal Specific Components */
+  .admin-card {
+    @apply bg-card text-card-foreground rounded-lg border shadow-sm p-6;
+    box-shadow: var(--shadow-sm);
+  }
+  
+  .admin-card-hover {
+    @apply admin-card transition-all duration-200 hover:shadow-md cursor-pointer;
+    box-shadow: var(--shadow-sm);
+  }
+  
+  .admin-card-hover:hover {
+    box-shadow: var(--shadow-md);
+  }
+  
+  .sidebar-item {
+    @apply flex items-center gap-3 px-3 py-2 text-sm rounded-lg transition-colors;
+  }
+  
+  .sidebar-item-active {
+    @apply sidebar-item bg-primary text-primary-foreground;
+  }
+  
+  .sidebar-item-inactive {
+    @apply sidebar-item text-muted-foreground hover:bg-secondary hover:text-secondary-foreground;
+  }
+}
