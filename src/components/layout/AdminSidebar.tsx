@@ -18,6 +18,11 @@ import {
   UserCog,
   ChevronDown,
   ChevronUp,
+  Image ,
+   FileText,        // Tenders
+  FileSpreadsheet, // Fee Structure
+  GraduationCap,   // Student Showcase
+  Trophy,
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
@@ -49,9 +54,18 @@ const AdminSidebar = ({ collapsed, onToggle }: AdminSidebarProps) => {
   const navigationItems = [
     { icon: LayoutDashboard, label: "Dashboard", href: "/dashboard", show: true },
     { icon: Users, label: "Students", href: "/students", show: true },
+
+
+    //from here
+     
+
+
+
+
+
     { icon: Calendar, label: "Visits", href: "/visits", show: true },
     { icon: Newspaper, label: "News", href: "/news", show: true },
-    // { icon: CalendarDays, label: "Events", href: "/events", show: true },
+  { icon: Image, label: "Gallery", href: "/gallery", show: true }, 
     { icon: MessageSquare, label: "Testimonials", href: "/testimonials", show: true },
     {
       icon: Briefcase,
@@ -64,6 +78,12 @@ const AdminSidebar = ({ collapsed, onToggle }: AdminSidebarProps) => {
       ],
     },
     { icon: Phone, label: "Contacts", href: "/contacts", show: true },
+
+
+    { icon: FileText, label: "Tenders", href: "/tenders", show: true },
+  { icon: FileSpreadsheet, label: "Fee Structure", href: "/fees", show: true },
+  { icon: GraduationCap, label: "Student Showcase", href: "/showcase", show: true },
+  { icon: Trophy, label: "Extra Curriculum", href: "/extra", show: true },
     { icon: UserCog, label: "Admins", href: "/admins", show: isSuper },
   ];
 

@@ -14,6 +14,15 @@ import Testimonials from "@/pages/Testimonials";
 import LeadershipPage from "@/pages/Leadership";
 import TeachingPage from "@/pages/Teaching";
 import SupportPage from "@/pages/Support";
+ import ContactsPage from "@/pages/Contacts"; // ✅ import new page
+ import Gallery from "./pages/Gallery"; // ✅ import gallery page
+ import Tenders from "./pages/Tenders";
+import FeeStructure from "./pages/FeeStructure";
+import Showcase from "./pages/Showcase";
+import Extra from "./pages/Extra";
+
+
+
 
 
 
@@ -44,6 +53,18 @@ const App = () => (
                 <Route path="/news" element={<NewsPage />} />
                 <Route path="/opportunities/leadership" element={<LeadershipPage />} />
                 <Route path="/opportunities/teaching" element={<TeachingPage />} />
+                        <Route path="/gallery" element={<Gallery />} />
+                           <Route path="/tenders" element={<Tenders />} />
+        <Route path="/fees" element={<FeeStructure />} />
+        <Route path="/showcase" element={<Showcase />} />
+        <Route path="/extra" element={<Extra />} />
+
+
+
+                          <Route path="contacts" element={<ContactsPage />} /> {/* ✅ new route */}
+
+
+ 
                                 <Route path="/opportunities/support" element={<SupportPage/>} />
 
 
