@@ -1,6 +1,6 @@
 // src/pages/Visits.jsx
 import { useState, useEffect } from "react";
-import AdminSidebar from "@/components/layout/AdminSidebar";
+// import AdminSidebar from "@/components/layout/AdminSidebar";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -52,11 +52,11 @@ export default function Visits() {
 
   return (
     <div className="flex h-screen">
-      {/* Sidebar */}
+      {/* Sidebar
       <AdminSidebar
         collapsed={sidebarCollapsed}
         onToggle={() => setSidebarCollapsed(!sidebarCollapsed)}
-      />
+      /> */}
 
       {/* Main Content */}
       <div className="flex-1 overflow-auto bg-gray-50 p-8">

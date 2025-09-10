@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-import AdminSidebar from "@/components/layout/AdminSidebar";
-import TestimonialService from "@/services/TestimonialService";
+ import TestimonialService from "@/services/TestimonialService";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -74,9 +73,7 @@ const Testimonials = () => {
 
   return (
     <div className="flex h-screen bg-slate-50">
-      {/* Sidebar */}
-      <AdminSidebar collapsed={collapsed} onToggle={toggleSidebar} />
-
+      
       {/* Main content */}
       <main className="flex-1 p-6 overflow-auto">
         <h1 className="text-2xl font-bold mb-6">Testimonials</h1>

@@ -1,45 +1,34 @@
-// // src/components/ProtectedRoute.jsx
-// import { useEffect, useState } from "react";
-// import { Navigate } from "react-router-dom";
+import { Navigate } from "react-router-dom";
+ import { jwtDecode } from "jwt-decode";
 
-// const isTokenValid = (token: string) => {
-//   if (!token) return false;
 
-//   try {
-//     const payload = JSON.parse(atob(token.split(".")[1])); // decode JWT
-//     const now = Math.floor(Date.now() / 1000); // current time in seconds
-//     return payload.exp > now;
-//   } catch {
-//     return false;
-//   }
-// };
+const ProtectedRoute = ({ children }) => {
+  const authData = localStorage.getItem("ensulo-auth");
+  const parsedAuth = authData ? JSON.parse(authData) : null;
+  const token = parsedAuth?.token;
 
-// const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
-//   const [valid, setValid] = useState(true);
+  if (!token) {
+    return <Navigate to="/login" replace />;
+  }
 
-//   useEffect(() => {
-//     const stored = localStorage.getItem("ensulo-auth");
-//     const token = stored ? JSON.parse(stored)?.token : null;
+  try {
+    // Decode the JWT
+    const decoded = jwtDecode(token);
 
-//     if (!token || !isTokenValid(token)) {
-//       localStorage.removeItem("ensulo-auth");
-//       setValid(false);
-//     } else {
-//       // Optional: set timer to auto logout when token expires
-//       const payload = JSON.parse(atob(token.split(".")[1]));
-//       const expiry = payload.exp * 1000 - Date.now();
-//       const timeout = setTimeout(() => {
-//         localStorage.removeItem("ensulo-auth");
-//         setValid(false);
-//       }, expiry);
+    // Check expiration (exp is in seconds, Date.now() in ms)
+    if (decoded.exp * 1000 < Date.now()) {
+      // Token expired -> clear auth and redirect to login
+      localStorage.removeItem("ensulo-auth");
+      return <Navigate to="/login" replace />;
+    }
+  } catch (error) {
+    // Invalid token -> clear and redirect
+    localStorage.removeItem("ensulo-auth");
+    return <Navigate to="/login" replace />;
+  }
 
-//       return () => clearTimeout(timeout);
-//     }
-//   }, []);
+  // If valid and not expired, allow access
+  return children;
+};
 
-//   if (!valid) return <Navigate to="/login" replace />;
-
-//   return children;
-// };
-
-// export default ProtectedRoute;
+export default ProtectedRoute;
