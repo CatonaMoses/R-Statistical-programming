@@ -29,7 +29,8 @@ import LeadershipApplicants from "@/pages/LeadershipApplicants";
 import TeachingApplicants from "@/pages/TeachingApplicants";
 import SupportApplicants from "@/pages/SupportApplicants";
 import Leaders from "./pages/leaders";
-import Teachers from "./pages/teachers";
+ import Teachers from "./pages/Teachers";
+
 import SupportMembers from "./pages/support-members";
 
 const queryClient = new QueryClient();
