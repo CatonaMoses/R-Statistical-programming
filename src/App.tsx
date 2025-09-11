@@ -24,6 +24,14 @@ import FeeStructure from "./pages/FeeStructure";
 import Showcase from "./pages/Showcase";
 import Extra from "./pages/Extra";
 import Settings from "./pages/Settings";
+import LeadershipApplicants from "@/pages/LeadershipApplicants";
+import TeachingApplicants from "@/pages/TeachingApplicants";
+import SupportApplicants from "@/pages/SupportApplicants";
+import Leaders from "./pages/leaders";
+import Teachers from "./pages/teachers";
+import SupportMembers from "./pages/support-members";
+
+
 
 
 const queryClient = new QueryClient();
@@ -63,6 +71,16 @@ const App = () => (
             <Route path="contacts" element={<ContactsPage />} />
             <Route path="opportunities/support" element={<SupportPage />} />
             <Route path="settings" element={<Settings />} />
+            <Route path="/opportunities/leadership/applicants" element={<LeadershipApplicants />} />
+            <Route path="/opportunities/teaching/applicants" element={<TeachingApplicants />} />
+            <Route path="/opportunities/support/applicants" element={<SupportApplicants/>} />
+        <Route path="/leaders" element={<Leaders />} />
+        <Route path="/teachers" element={<Teachers />} />
+        <Route path="/support-members" element={<SupportMembers />} />
+
+
+
+
 
 
           <Route path="/visits" element={<Visits />} />
