@@ -32,6 +32,8 @@ import Leaders from "./pages/leaders";
  import Teachers from "./pages/Teachers";
 
 import SupportMembers from "./pages/support-members";
+ import Houses from "./pages/Houses";
+
 
 const queryClient = new QueryClient();
 
@@ -83,6 +85,10 @@ const App = () => {
               <Route path="leaders" element={<Leaders />} />
               <Route path="teachers" element={<Teachers />} />
               <Route path="support-members" element={<SupportMembers />} />
+              <Route path="houses" element={<Houses />} />
+
+
+
 
               {/* Other Pages */}
               <Route path="contacts" element={<ContactsPage />} />

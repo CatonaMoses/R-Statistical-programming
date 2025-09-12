@@ -21,6 +21,7 @@ import {
   GraduationCap,
   Trophy,
   School,
+  House,
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
@@ -52,6 +53,7 @@ const AdminSidebar = ({ collapsed, onToggle }: AdminSidebarProps) => {
   const navigationItems = [
     { icon: LayoutDashboard, label: "Dashboard", href: "/dashboard", show: true },
     { icon: School, label: "Students", href: "/students", show: true },
+    { icon: House, label: "Houses", href: "/houses", show: true },
     {
       icon: Users,
       label: "Staff",
@@ -109,11 +111,11 @@ const AdminSidebar = ({ collapsed, onToggle }: AdminSidebarProps) => {
     <motion.div
       className="relative h-full bg-card border-r border-border flex flex-col"
       initial={false}
-      animate={{ width: collapsed ? 72 : 240 }} // ⬅️ squeezed
+      animate={{ width: collapsed ? 72 : 240 }}
       transition={{ duration: 0.3, ease: "easeInOut" }}
     >
-      {/* Header */}
-      <div className="p-3 border-b border-border">
+      {/* Header (sticky) */}
+      <div className="p-3 border-b border-border sticky top-0 bg-card z-10">
         <div className="flex items-center justify-between">
           <motion.div
             className="flex items-center gap-2"
@@ -155,8 +157,8 @@ const AdminSidebar = ({ collapsed, onToggle }: AdminSidebarProps) => {
         </div>
       </div>
 
-      {/* Navigation */}
-      <nav className="flex-1 p-3 space-y-0.5">
+      {/* Navigation (scrollable) */}
+      <nav className="flex-1 p-3 space-y-0.5 overflow-y-auto scrollbar-thin scrollbar-thumb-muted-foreground/30 scrollbar-track-transparent">
         {navigationItems
           .filter((item) => item.show)
           .map((item) =>

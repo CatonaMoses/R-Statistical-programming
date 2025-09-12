@@ -432,6 +432,49 @@ const Students = () => {
                 </p>
               </div>
 
+            {/* Documents */}
+
+
+            
+{/* Documents */}
+<h3 className="font-semibold">Documents</h3>
+<div className="grid grid-cols-2 gap-4">
+  {[
+    { label: "Birth Certificate", key: "birthCertificate" },
+    { label: "Passport Photo", key: "passportPhoto" },
+    { label: "Medical Report", key: "medicalReport" },
+    { label: "Previous School Report", key: "previousSchoolReport" },
+    { label: "Recommendation Letter", key: "recommendationLetter" },
+  ].map(
+    (doc) =>
+      selectedStudent[doc.key] && (
+        <div
+          key={doc.key}
+          className="flex justify-between items-center border rounded p-2"
+        >
+          <span>{doc.label}</span>
+          <a
+            href={selectedStudent[doc.key].includes("/upload/")
+              ? selectedStudent[doc.key].replace(
+                  "/upload/",
+                  "/upload/fl_attachment/"
+                )
+              : selectedStudent[doc.key]}
+            download={doc.label.replace(/\s+/g, "_")} // Save with readable filename
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Button variant="outline" size="sm">
+              <Download className="mr-2 h-4 w-4" />
+              Download
+            </Button>
+          </a>
+        </div>
+      )
+  )}
+</div>
+
+
               {/* Toggle Edit / Save */}
               <div className="flex justify-end gap-2 mt-4">
                 {isEditing ? (
